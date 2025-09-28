@@ -1,0 +1,4 @@
+pydantic
+sqlalchemy[asyncio]
+psycopg2
+python-telegram-bot

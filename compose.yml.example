@@ -1,0 +1,44 @@
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: ./Dockerfile-bot
+    volumes:
+      - "./config-bot.json:/config.json:ro"
+      - "./logs:/logs"
+    depends_on:
+      - db
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "512k"
+        max-file: 16
+  unshortener:
+    build:
+      context: .
+      dockerfile: ./Dockerfile-api
+    volumes:
+      - "./config-api.json:/config.json:ro"
+      - "./logs:/logs"
+    ports:
+      - 80:80
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "512k"
+        max-file: 16
+  db:
+    image: postgres
+    shm_size: 128mb
+    environment:
+      POSTGRES_PASSWORD: USE_STRONG_PWD
+      POSTGRES_USER: unshort
+      POSTGRES_DB: unshortdb
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "512k"
+        max-file: 16

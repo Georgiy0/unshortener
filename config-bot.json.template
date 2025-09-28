@@ -1,0 +1,8 @@
+{
+    "conn_config" : {
+        "sqlconn" : "<SQL_CONNECTION_STRING_POSTGRES>"
+    },
+    "token" : "<TG_BOT_API_TOKEN>",
+    "unshortener_url" : "<UNSHORTENER_BASE_URL, e.g. https://unshorten.me/>",
+    "logs_path" : "/logs"
+}

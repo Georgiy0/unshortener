@@ -1,0 +1,17 @@
+#!/bin/bash
+
+if [ $# -ne 1 ]; then
+    echo "Usage: ./bot-reg-docker <user-alias>"
+    exit 1
+fi
+
+user_alias=$1
+
+container_name=$(docker compose ps --format '{{ .Service }};{{ .Name }}' | sed -n 's/^bot;\(.*\)$/\1/p')
+
+if [ -z "${container_name}" ]; then
+    echo "[!] Bot container is not running"
+    exit 1
+fi
+
+docker exec $container_name python /usr/src/app/bot-reg.py --config /config.json --alias $user_alias

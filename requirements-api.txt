@@ -1,0 +1,5 @@
+pydantic
+sqlalchemy[asyncio]
+psycopg2
+fastapi
+uvicorn
